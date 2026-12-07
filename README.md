@@ -17,7 +17,7 @@ A responsive store website for a fictional electronics and gaming brand, built a
 | Backend / database | Node.js, Express REST API, MySQL |
 
 ## Stack
-- **Frontend:** HTML, CSS and vanilla JavaScript, with GSAP and Lenis for motion (CDN, no build step)
+- **Frontend:** HTML, CSS and vanilla JavaScript, with GSAP for motion (CDN, no build step)
 - **Backend:** Node.js and Express
 - **Database:** MySQL
 

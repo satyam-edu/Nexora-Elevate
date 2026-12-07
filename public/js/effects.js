@@ -1,14 +1,6 @@
 // Motion layer. Optional: without the libraries, or with reduced motion, the page is simply static.
 (() => {
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('motion');
-
-  if (window.Lenis) {
-    const lenis = new Lenis({ anchors: true });
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-
   // one orchestrated entrance: the column opens, the product lands, the words follow
   gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.1, clearProps: 'all' } })
     .from('#heroFloat', { y: 120, rotation: 24, autoAlpha: 0, duration: 1.4 }, 0.1)
