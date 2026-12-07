@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const grid = $('productGrid'), quick = $('quickView'), drawer = $('cartDrawer');
-  const money = (n) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
+  const money = (n) => `₹${n.toLocaleString('en-IN')}`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
   let products = [];
