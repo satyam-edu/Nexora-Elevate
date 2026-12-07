@@ -151,6 +151,23 @@
     $('contact').scrollIntoView();
   });
 
+  const bumpCount = () => {
+    const count = $('cartCount');
+    count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
+  };
+
+  // orange dot from the "+" into the bag; different easing per axis makes the path curve
+  function flyToCart(from) {
+    const a = from.getBoundingClientRect(), b = $('cartBtn').getBoundingClientRect();
+    const dot = document.body.appendChild(document.createElement('span'));
+    dot.className = 'fly';
+    dot.style.left = `${a.x + a.width / 2 - 8}px`;
+    dot.style.top = `${a.y + a.height / 2 - 8}px`;
+    const move = (axis, distance, easing) => dot.animate({ transform: [`translate${axis}(0)`, `translate${axis}(${distance}px)`] }, { duration: 600, easing, fill: 'forwards', composite: 'add' });
+    move('X', b.x + b.width / 2 - a.x - a.width / 2, 'cubic-bezier(.6, 0, .8, .5)');
+    move('Y', b.y + b.height / 2 - a.y - a.height / 2, 'cubic-bezier(.2, .6, .4, 1)').onfinish = () => { dot.remove(); bumpCount(); };
+  }
+
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-add],[data-view],[data-qty],[data-remove],[data-retry],[data-close],[data-step],[data-hero]');
@@ -163,8 +180,8 @@
       t.textContent = t.classList.contains('add') ? '✓' : 'Added to cart';
       clearTimeout(t.timer);
       t.timer = setTimeout(() => { t.textContent = label; }, 1200);
-      const count = $('cartCount');
-      count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
+      if (t.classList.contains('add') && !matchMedia('(prefers-reduced-motion: reduce)').matches) flyToCart(t);
+      else bumpCount();
     } else if (d.view) { const p = find(d.view); if (p) openQuick(p); }
     else if (d.hero) showHero(d.hero);
     else if (d.step) { viewQty = Math.min(Cart.MAX, Math.max(1, viewQty + Number(d.step))); $('viewQty').textContent = viewQty; }
