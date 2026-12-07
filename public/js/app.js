@@ -15,5 +15,7 @@ const setMenu = (open) => {
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
 document.querySelectorAll('#navLinks a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+// rotating / widening past the breakpoint must not leave the page scroll-locked
+matchMedia('(min-width: 901px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
 document.getElementById('year').textContent = new Date().getFullYear();

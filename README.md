@@ -1,40 +1,61 @@
 # Gearloft
 
-Responsive electronics & gaming store. Built for the Nexora Elevate assessment.
+A responsive store website for a fictional electronics and gaming brand, built as the practical assessment for Nexora Elevate.
 
-**Stack:** HTML, CSS, vanilla JS (GSAP, Lenis) · Node.js + Express · MySQL
+![Gearloft on desktop](docs/desktop.png)
 
-## Run
+<img src="docs/mobile.png" alt="Gearloft on a phone" width="260">
+
+## Requirements covered
+| Requirement | Where |
+|---|---|
+| Homepage | Animated hero, category marquee, "Why us" |
+| Navigation bar | Sticky nav, full-screen menu on small screens |
+| 6+ products | 8 products served from MySQL, with category filters, quick view and cart |
+| Contact section | Validated form that saves to MySQL |
+| Responsive design | Checked at 320, 375, 768, 1024 and 1440px |
+| Backend / database | Node.js, Express REST API, MySQL |
+
+## Stack
+- **Frontend:** HTML, CSS and vanilla JavaScript, with GSAP, ScrollTrigger and Lenis for motion (CDN, no build step)
+- **Backend:** Node.js and Express
+- **Database:** MySQL
+
+## Run it
+Needs Node.js 18+ and, for persistence, a running MySQL server.
+
 ```bash
 npm install
-cp .env.example .env   # fill in DB credentials
-npm run db:setup       # creates the `gearloft` DB, tables, and seeds 8 products
+cp .env.example .env   # set DB_PASSWORD
+npm run db:setup       # creates the `gearloft` database and tables, seeds 8 products
 npm start              # http://localhost:3000
 ```
 
-MySQL must be running (`brew services start mysql` on macOS). If it isn't reachable,
-the API falls back to in-memory sample data so the site still works.
-
-## Test
-```bash
-npm test               # cart logic
-```
+**No MySQL?** Skip `db:setup` and run `npm start`. The site uses built-in sample data, and contact messages are held in memory only (lost on restart).
 
 ## API
 | Method | Route | Notes |
 |---|---|---|
 | GET | `/api/products` | Optional `?category=gaming\|audio\|peripherals\|smart` |
-| POST | `/api/contact` | JSON `{name, email, message}`, validated server-side |
+| POST | `/api/contact` | JSON `{name, email, message}`, validated on the server |
 | GET | `/api/health` | Health check |
 
-## Motion
-GSAP + ScrollTrigger and Lenis (CDN). Disabled for users who prefer reduced motion.
+## Structure
+```
+server/   index.js, routes.js, db.js, schema.sql, setup.js, products.js
+public/   index.html, css/style.css, js/
+test/     cart.test.js
+```
 
-## Build phases
-1. Project foundation
-2. Design system + page structure
-3. Database + API
-4. Products section
-5. Interactions & animation
-6. Contact form
-7. Responsive + polish
+## Design
+- **Colour (60 / 30 / 10):** Porcelain Bone `#ECE7DD`, Mallard Green `#16403D`, Kumquat Flash `#FF6A14`
+- **Type:** Instrument Serif for headlines, Geist for text, Geist Mono for labels
+- **Accessibility:** keyboard-friendly dialogs, visible focus, readable contrast, motion switched off for `prefers-reduced-motion`
+
+## Test
+```bash
+npm test
+```
+
+## Scope
+This is a demo: there is no sign-in, payment or checkout. "Enquire about this order" passes the cart to the contact form.
