@@ -49,7 +49,7 @@ test/     cart.test.js
 
 ## Design
 - **Colour (60 / 30 / 10):** Porcelain Bone `#ECE7DD`, Mallard Green `#16403D`, Kumquat Flash `#FF6A14`
-- **Type:** Archivo, wide and heavy for headlines, normal width for text
+- **Type:** Inter, semibold headlines with tight tracking, regular body
 - **Photos:** transparent product images, WebP in two sizes ([credits](public/img/CREDITS.md)). Brands visible on the hardware belong to their owners; Gearloft and its product names are fictional.
 - **Accessibility:** keyboard-friendly dialogs, visible focus, readable contrast, motion switched off for `prefers-reduced-motion`
 
