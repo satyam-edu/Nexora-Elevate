@@ -10,27 +10,49 @@
 
   const find = (id) => products.find((p) => p.id === Number(id));
 
+  // small file for tiles and thumbnails, large for feature tiles and the product view
+  const photo = (p, alt = '', large = false) => `<img src="img/${esc(p.image)}${large ? '' : '-sm'}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+
   /* ---------- grid ---------- */
-  const card = (p, i) => `
-    <article class="card" style="--i:${i}">
-      <button class="card__media" data-view="${p.id}" aria-label="Quick view: ${esc(p.name)}">
-        ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
-        ${art(p.image)}
-        <span class="card__peek">Quick view</span>
-      </button>
-      <div class="card__body">
-        <h3>${esc(p.name)}</h3>
-        <p class="spec">${esc(p.specs)}</p>
-        <div class="card__foot">
-          <span class="price">${money(p.price)}</span>
-          <button class="add" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add +</button>
-        </div>
+  const item = (p, i, cat) => {
+    // the "everything" view gets an editorial layout; filtered views stay even
+    const shape = cat !== 'all' ? '' : p.image === 'controller' ? ' item--lead' : p.image === 'monitor' ? ' item--wide' : '';
+    return `
+    <article class="item${shape}" style="--i:${i}">
+      <div class="item__stage">
+        <button class="item__open" data-view="${p.id}" aria-label="View ${esc(p.name)}">${photo(p, '', shape !== '')}</button>
+        ${p.badge ? `<span class="item__tag">${esc(p.badge)}</span>` : ''}
+        <button class="add" data-add="${p.id}" data-label="+" aria-label="Add ${esc(p.name)} to cart">+</button>
+      </div>
+      <div class="item__info">
+        <div><h3>${esc(p.name)}</h3><p>${esc(p.specs.replaceAll(' · ', ', '))}</p></div>
+        <span class="price">${money(p.price)}</span>
       </div>
     </article>`;
+  };
 
   const render = (cat = 'all') => {
     const list = cat === 'all' ? products : products.filter((p) => p.category === cat);
-    grid.innerHTML = list.length ? list.map(card).join('') : '<p class="grid__status">Nothing here yet.</p>';
+    grid.innerHTML = list.length ? list.map((p, i) => item(p, i, cat)).join('') : '<p class="grid__status">Nothing here yet.</p>';
+  };
+
+  /* ---------- hero picks ---------- */
+  const heroImg = $('heroImg');
+  let heroTimer;
+  const showHero = (key) => {
+    const p = products.find((x) => x.image === key);
+    if (!p) return;
+    document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', b.dataset.hero === key));
+    $('heroName').textContent = p.name;
+    $('heroPrice').textContent = money(p.price);
+    $('heroView').dataset.view = p.id;
+    heroImg.classList.add('is-out');
+    clearTimeout(heroTimer);
+    heroTimer = setTimeout(() => {
+      heroImg.src = `img/${key}.webp`;
+      heroImg.alt = p.name;
+      heroImg.decode().catch(() => {}).then(() => heroImg.classList.remove('is-out'));
+    }, 260);
   };
 
   async function load() {
@@ -38,6 +60,8 @@
       const res = await fetch('/api/products');
       if (!res.ok) throw new Error(res.status);
       products = await res.json();
+      const picked = document.querySelector('.pick[aria-pressed="true"]').dataset.hero;
+      $('heroPrice').textContent = money(products.find((p) => p.image === picked)?.price ?? 0);
       render(document.querySelector('.filter.is-active').dataset.cat);
       renderCart();
     } catch {
@@ -55,19 +79,37 @@
     if (products.length) render(btn.dataset.cat);
   });
 
-  /* ---------- quick view ---------- */
+  /* ---------- product view ---------- */
+  const labels = { gaming: 'Gaming', audio: 'Audio', peripherals: 'Desk setup', smart: 'Smart home' };
+  let viewQty = 1;
+
   const openQuick = (p) => {
+    viewQty = 1;
+    const related = [...products.filter((x) => x.category === p.category), ...products.filter((x) => x.category !== p.category)]
+      .filter((x) => x.id !== p.id).slice(0, 3);
+    const rows = [['Category', labels[p.category]], ['Highlights', p.specs.replaceAll(' · ', ', ')], ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
     $('quickBody').innerHTML = `
-      <div class="quick__media">${art(p.image)}</div>
-      <div class="quick__info">
-        <p class="eyebrow">${esc(p.category)}</p>
+      <div class="view__stage">${photo(p, p.name, true)}</div>
+      <div class="view__info">
         <h2 id="quickTitle">${esc(p.name)}</h2>
-        <p class="lead">${esc(p.description)}</p>
-        <p class="spec">${esc(p.specs)}</p>
-        <p class="price price--big">${money(p.price)}</p>
-        <button class="btn btn--accent" data-add="${p.id}">Add to cart</button>
+        <p class="view__price price">${money(p.price)}</p>
+        <p class="view__desc">${esc(p.description)}</p>
+        <div class="view__buy">
+          <div class="qty">
+            <button data-step="-1" aria-label="Decrease quantity">−</button>
+            <span id="viewQty" aria-live="polite">1</span>
+            <button data-step="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--accent" data-add="${p.id}" data-from-view>Add to cart</button>
+        </div>
+        <dl class="specs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="view__more">
+          <h3>You might also like</h3>
+          <ul>${related.map((r) => `<li><button data-view="${r.id}">${photo(r)}${esc(r.name)}</button></li>`).join('')}</ul>
+        </div>
       </div>`;
-    quick.showModal();
+    if (!quick.open) quick.showModal();
+    $('quickBody').scrollTop = 0;
   };
 
   /* ---------- cart ---------- */
@@ -82,7 +124,7 @@
     $('cartCount').textContent = Cart.count(cart);
     $('cartItems').innerHTML = lines.length ? lines.map((p) => `
       <li class="line">
-        <div class="line__art">${art(p.image)}</div>
+        ${photo(p)}
         <div>
           <h3>${esc(p.name)}</h3>
           <p class="price">${money(p.price * cart[p.id])}</p>
@@ -108,18 +150,21 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-add],[data-view],[data-qty],[data-remove],[data-retry],[data-close]');
+    const t = e.target.closest('[data-add],[data-view],[data-qty],[data-remove],[data-retry],[data-close],[data-step],[data-hero]');
     if (!t) return;
     const d = t.dataset;
     if (d.add) {
-      save(Cart.add(cart, d.add));
+      const n = 'fromView' in d ? viewQty : 1;
+      save(Cart.setQty(cart, d.add, (cart[d.add] || 0) + n));
       const label = t.dataset.label || (t.dataset.label = t.textContent);
-      t.textContent = 'Added ✓';
+      t.textContent = t.classList.contains('add') ? '✓' : 'Added to cart';
       clearTimeout(t.timer);
       t.timer = setTimeout(() => { t.textContent = label; }, 1200);
       const count = $('cartCount');
       count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
-    } else if (d.view) openQuick(find(d.view));
+    } else if (d.view) { const p = find(d.view); if (p) openQuick(p); }
+    else if (d.hero) showHero(d.hero);
+    else if (d.step) { viewQty = Math.min(Cart.MAX, Math.max(1, viewQty + Number(d.step))); $('viewQty').textContent = viewQty; }
     else if (d.qty) save(Cart.setQty(cart, d.qty, (cart[d.qty] || 0) + Number(d.d)));
     else if (d.remove) save(Cart.setQty(cart, d.remove, 0));
     else if ('retry' in d) load();

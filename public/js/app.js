@@ -2,7 +2,7 @@ const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
 
 // sticky nav style on scroll
-const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
 onScroll();
 addEventListener('scroll', onScroll, { passive: true });
 

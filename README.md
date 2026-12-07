@@ -9,15 +9,15 @@ A responsive store website for a fictional electronics and gaming brand, built a
 ## Requirements covered
 | Requirement | Where |
 |---|---|
-| Homepage | Animated hero, category marquee, "Why us" |
-| Navigation bar | Sticky nav, full-screen menu on small screens |
-| 6+ products | 8 products served from MySQL, with category filters, quick view and cart |
+| Homepage | Interactive hero where visitors switch the featured product, plus "Why us" |
+| Navigation bar | Clear at the top, becomes a floating bar on scroll; full-screen menu on small screens |
+| 6+ products | 8 products served from MySQL, with category filters, product view and cart |
 | Contact section | Validated form that saves to MySQL |
 | Responsive design | Checked at 320, 375, 768, 1024 and 1440px |
 | Backend / database | Node.js, Express REST API, MySQL |
 
 ## Stack
-- **Frontend:** HTML, CSS and vanilla JavaScript, with GSAP, ScrollTrigger and Lenis for motion (CDN, no build step)
+- **Frontend:** HTML, CSS and vanilla JavaScript, with GSAP and Lenis for motion (CDN, no build step)
 - **Backend:** Node.js and Express
 - **Database:** MySQL
 
@@ -43,13 +43,14 @@ npm start              # http://localhost:3000
 ## Structure
 ```
 server/   index.js, routes.js, db.js, schema.sql, setup.js, products.js
-public/   index.html, css/style.css, js/
+public/   index.html, css/style.css, js/, img/
 test/     cart.test.js
 ```
 
 ## Design
 - **Colour (60 / 30 / 10):** Porcelain Bone `#ECE7DD`, Mallard Green `#16403D`, Kumquat Flash `#FF6A14`
-- **Type:** Instrument Serif for headlines, Geist for text, Geist Mono for labels
+- **Type:** Archivo, wide and heavy for headlines, normal width for text
+- **Photos:** transparent product images, WebP in two sizes ([credits](public/img/CREDITS.md)). Brands visible on the hardware belong to their owners; Gearloft and its product names are fictional.
 - **Accessibility:** keyboard-friendly dialogs, visible focus, readable contrast, motion switched off for `prefers-reduced-motion`
 
 ## Test
