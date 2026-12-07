@@ -140,25 +140,46 @@
   function renderCart() {
     const lines = products.filter((p) => cart[p.id]);
     const count = Cart.count(cart);
+    const cartItems = $('cartItems');
+    const focused = document.activeElement;
+    const focusedLine = cartItems.contains(focused) ? focused.closest('.line') : null;
+    const focusedIndex = Array.from(cartItems.children).indexOf(focusedLine);
     $('cartCount').textContent = count;
     $('cartCount').hidden = !count;
     $('cartBtn').setAttribute('aria-label', `Open cart, ${count} item${count === 1 ? '' : 's'}`);
-    $('cartItems').innerHTML = lines.length ? lines.map((p) => `
-      <li class="line">
-        ${photo(p)}
-        <div>
-          <h3>${esc(p.name)}</h3>
-          <p class="price">${money(p.price * cart[p.id])}</p>
-          <div class="qty">
-            <button data-qty="${p.id}" data-d="-1" aria-label="Decrease quantity of ${esc(p.name)}">−</button>
-            <span>${cart[p.id]}</span>
-            <button data-qty="${p.id}" data-d="1" aria-label="Increase quantity of ${esc(p.name)}">+</button>
+    const itemCount = lines.reduce((total, p) => total + cart[p.id], 0);
+    $('cartDrawerCount').textContent = `${itemCount} item${itemCount === 1 ? '' : 's'}`;
+    cartItems.hidden = !lines.length;
+    $('cartEmpty').hidden = !!lines.length;
+    $('cartSummary').hidden = !lines.length;
+    cartItems.innerHTML = lines.map((p) => `
+      <li class="line" data-product="${p.id}">
+        <div class="line__photo">${photo(p)}</div>
+        <div class="line__details">
+          <div class="line__heading">
+            <h3>${esc(p.name)}</h3>
+            <button class="link" type="button" data-remove="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>
+          </div>
+          <p class="line__unit">${money(p.price)}</p>
+          <div class="line__actions">
+            <div class="qty">
+              <button type="button" data-qty="${p.id}" data-d="-1" aria-label="Decrease quantity of ${esc(p.name)}">−</button>
+              <span>${cart[p.id]}</span>
+              <button type="button" data-qty="${p.id}" data-d="1" aria-label="Increase quantity of ${esc(p.name)}">+</button>
+            </div>
+            <strong class="price">${money(p.price * cart[p.id])}</strong>
           </div>
         </div>
-        <button class="link" data-remove="${p.id}">Remove</button>
-      </li>`).join('') : '<li class="empty">Your cart is empty.</li>';
+      </li>`).join('');
     $('cartTotal').textContent = money(Cart.total(cart, products));
     $('cartEnquire').disabled = !lines.length;
+
+    if (focusedLine) {
+      const line = cartItems.querySelector(`[data-product="${focusedLine.dataset.product}"]`);
+      const control = line?.querySelector(focused.dataset.d ? `[data-d="${focused.dataset.d}"]` : '[data-remove]');
+      const adjacent = cartItems.children[Math.min(focusedIndex, lines.length - 1)];
+      (control || adjacent?.querySelector('[data-remove]') || $('cartBrowse')).focus();
+    }
   }
 
   // demo store has no checkout: hand the cart over to the contact form

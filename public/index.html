@@ -88,7 +88,7 @@
       <div class="container why__grid">
         <div class="why__intro">
           <h2>We sell less, so you can choose faster</h2>
-          <div class="why__stage"><img src="img/why.webp" alt="A game controller, headphones and a mouse side by side" width="1800" height="1033" loading="lazy"></div>
+          <div class="why__stage"><img src="img/why-retouched.webp" alt="A game controller, headphones and a mouse side by side" width="1800" height="1033" loading="lazy"></div>
         </div>
         <dl class="why__list">
           <div><dt>Tested before it is listed</dt><dd>Someone on our team uses every product for two weeks. If it annoys us, you will not see it here.</dd></div>
@@ -162,13 +162,21 @@
   <dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
     <div class="drawer__head">
       <h2 id="cartTitle">Your cart</h2>
-      <button class="close" data-close aria-label="Close cart">×</button>
+      <p class="drawer__count" id="cartDrawerCount" aria-live="polite" aria-atomic="true">0 items</p>
+      <button class="close" type="button" data-close aria-label="Close cart" autofocus>×</button>
     </div>
-    <ul class="drawer__items" id="cartItems"></ul>
-    <div class="drawer__foot">
-      <p class="drawer__total"><span>Subtotal</span><span id="cartTotal">₹0</span></p>
-      <button class="btn btn--accent" id="cartEnquire">Enquire about this order</button>
-      <p class="drawer__note">Demo store — no payments are taken.</p>
+    <div class="drawer__body">
+      <ul class="drawer__items" id="cartItems" hidden></ul>
+      <div class="drawer__empty" id="cartEmpty">
+        <div class="drawer__empty-photo"><img src="img/controller-sm.webp" alt="" loading="lazy" decoding="async"></div>
+        <p>Your cart is empty</p>
+        <a class="btn btn--accent" id="cartBrowse" href="#shop" data-close>Browse products</a>
+      </div>
+    </div>
+    <div class="drawer__foot" id="cartSummary" hidden>
+      <p class="drawer__total"><span>Subtotal</span><strong id="cartTotal">₹0</strong></p>
+      <button class="btn btn--accent" id="cartEnquire" type="button" disabled>Enquire about this order</button>
+      <p class="drawer__note">You’ll send your cart through the contact form.</p>
     </div>
   </dialog>
 
