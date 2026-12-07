@@ -14,14 +14,27 @@ const shopReady = (() => {
   const photo = (p, alt = '', large = false) => `<img src="img/${esc(p.image)}${large ? '' : '-sm'}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
   /* ---------- grid ---------- */
+  const sampleRatings = new Map([
+    ['controller', '4.9'],
+    ['console', '4.7'],
+    ['headphones', '4.8'],
+    ['headset', '4.4'],
+    ['keyboard', '4.6'],
+    ['mouse', '4.3'],
+    ['monitor', '4.8'],
+    ['speaker', '4.1'],
+  ]);
+
   const item = (p, i, cat) => {
     // the "everything" view gets an editorial layout; filtered views stay even
     const shape = cat !== 'all' ? '' : p.image === 'controller' ? ' item--lead' : p.image === 'monitor' ? ' item--wide' : '';
+    const rating = sampleRatings.get(p.image);
     return `
     <article class="item${shape}" style="--i:${i}">
       <div class="item__stage">
         <button class="item__open" data-view="${p.id}" aria-label="View ${esc(p.name)}">${photo(p, '', shape !== '')}</button>
         ${p.badge ? `<span class="item__tag">${esc(p.badge)}</span>` : ''}
+        ${rating ? `<span class="item__rating" role="img" aria-label="Sample rating: ${rating} out of 5">★ ${rating}</span>` : ''}
       </div>
       <div class="item__info">
         <h3>${esc(p.name)}</h3>

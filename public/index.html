@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gearloft — Electronics & Gaming</title>
-  <meta name="description" content="Gearloft: curated electronics and gaming gear. Consoles, audio, peripherals and smart tech.">
+  <meta name="description"
+    content="Gearloft: curated electronics and gaming gear. Consoles, audio, peripherals and smart tech.">
   <meta name="theme-color" content="#8DB9F0">
   <link rel="icon" type="image/png" href="img/favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +15,14 @@
   <link rel="preload" as="image" href="img/hero-headphones.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
     <div class="nav__bar">
-      <a href="#home" class="logo" aria-label="Gearloft home"><span class="logo__mark" aria-hidden="true"></span>gearloft</a>
+      <a href="#home" class="logo" aria-label="Gearloft home"><span class="logo__mark"
+          aria-hidden="true"></span>gearloft</a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#shop">Shop</a>
         <a href="#why">Why us</a>
@@ -26,10 +30,15 @@
       </nav>
       <div class="nav__actions">
         <button class="cart-btn" id="cartBtn" aria-label="Open cart">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h14l-1 12H6L5 8Z" />
+            <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+          </svg>
           <span class="cart-btn__count" id="cartCount" hidden>0</span>
         </button>
-        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"
+          aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -37,12 +46,13 @@
   <main id="main">
     <section class="hero" id="home">
       <svg class="hero__wave" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-20 300C160 150 300 130 470 210s310 130 520 30S1290 60 1460 110" fill="none"/>
+        <path d="M-20 300C160 150 300 130 470 210s310 130 520 30S1290 60 1460 110" fill="none" />
       </svg>
 
       <div class="hero__left">
         <h1>Gear that earns its place on your desk</h1>
-        <p>Consoles, audio and peripherals we have picked one by one. Delivered in 48 hours with a two-year warranty.</p>
+        <p>Consoles, audio and peripherals we have picked one by one. Delivered in 48 hours with a two-year warranty.
+        </p>
         <div class="hero__cta">
           <a href="#shop" class="btn btn--accent">Shop all gear</a>
           <button class="btn btn--line" id="heroView" data-view="3">View this one</button>
@@ -51,16 +61,21 @@
 
       <div class="hero__stage">
         <div class="hero__float" id="heroFloat">
-          <img id="heroImg" src="img/hero-headphones.webp" alt="Halo ANC Headphones in blue" width="1440" height="1440" fetchpriority="high">
+          <img id="heroImg" src="img/hero-headphones.webp" alt="Halo ANC Headphones in blue" width="1440" height="1440"
+            fetchpriority="high">
         </div>
       </div>
 
       <div class="hero__right">
-        <p class="hero__now" aria-live="polite"><span id="heroName">Halo ANC Headphones</span><strong id="heroPrice">₹15,999</strong></p>
+        <p class="hero__now" aria-live="polite"><span id="heroName">Halo ANC Headphones</span><strong
+            id="heroPrice">₹15,999</strong></p>
         <ul class="picks" aria-label="Featured products">
-          <li><button class="pick" data-hero="headphones" aria-pressed="true">Halo<small>Headphones</small></button></li>
-          <li><button class="pick" data-hero="controller" aria-pressed="false">Apex Pro<small>Controller</small></button></li>
-          <li><button class="pick" data-hero="keyboard" aria-pressed="false">Forge 75<small>Keyboard</small></button></li>
+          <li><button class="pick" data-hero="headphones" aria-pressed="true">Halo<small>Headphones</small></button>
+          </li>
+          <li><button class="pick" data-hero="controller" aria-pressed="false">Apex
+              Pro<small>Controller</small></button></li>
+          <li><button class="pick" data-hero="keyboard" aria-pressed="false">Forge 75<small>Keyboard</small></button>
+          </li>
           <li><button class="pick" data-hero="console" aria-pressed="false">Nova X<small>Handheld</small></button></li>
         </ul>
       </div>
@@ -81,6 +96,7 @@
         <div class="grid" id="productGrid" aria-live="polite">
           <p class="grid__status">Loading products…</p>
         </div>
+
       </div>
     </section>
 
@@ -89,14 +105,29 @@
         <div class="why__intro">
           <h2>We sell less, so you can choose faster</h2>
           <div class="why__stage">
-            <img src="img/why-v2.webp" srcset="img/why-v2-sm.webp 640w, img/why-v2.webp 1280w" sizes="(max-width: 900px) 92vw, (max-width: 1440px) 43vw, 612px" alt="A game controller, headphones and a mouse side by side" width="1280" height="735" loading="lazy" decoding="async">
+            <img src="img/why-v2.webp" srcset="img/why-v2-sm.webp 640w, img/why-v2.webp 1280w"
+              sizes="(max-width: 900px) 92vw, (max-width: 1440px) 43vw, 612px"
+              alt="A game controller, headphones and a mouse side by side" width="1280" height="735" loading="lazy"
+              decoding="async">
           </div>
         </div>
         <dl class="why__list">
-          <div><dt>Tested before it is listed</dt><dd>Someone on our team uses every product for two weeks. If it annoys us, you will not see it here.</dd></div>
-          <div><dt>At your door in 48 hours</dt><dd>Order today and play this week. Returns are free for 30 days.</dd></div>
-          <div><dt>Covered for two years</dt><dd>Every item carries the same warranty, and a person answers when you write to us.</dd></div>
-          <div><dt>One honest price</dt><dd>No countdown timers and no inflated "was" prices.</dd></div>
+          <div>
+            <dt>Tested before it is listed</dt>
+            <dd>Someone on our team uses every product for two weeks. If it annoys us, you will not see it here.</dd>
+          </div>
+          <div>
+            <dt>At your door in 48 hours</dt>
+            <dd>Order today and play this week. Returns are free for 30 days.</dd>
+          </div>
+          <div>
+            <dt>Covered for two years</dt>
+            <dd>Every item carries the same warranty, and a person answers when you write to us.</dd>
+          </div>
+          <div>
+            <dt>One honest price</dt>
+            <dd>No countdown timers and no inflated "was" prices.</dd>
+          </div>
         </dl>
       </div>
     </section>
@@ -104,44 +135,56 @@
     <section class="section" id="contact" aria-labelledby="contactTitle">
       <div class="container contact">
         <header class="contact__intro">
-          <h2 id="contactTitle">Get in touch</h2>
-          <p>Questions about gear or an order enquiry? We’ll reply within a day.</p>
+          <h2 id="contactTitle">Let’s talk about your setup</h2>
+          <p>Tell us what you use now, how you play or work, and what you’d like to improve. We can help you narrow down
+            your options or answer a question about your cart.</p>
         </header>
         <form class="form" id="contactForm" novalidate>
+          <fieldset class="form__topics">
+            <legend>Need a starting point?</legend>
+            <button type="button" aria-pressed="false"
+              data-message-tip="Tell us what you play or work on, what you already own, and your budget.">Gear
+              advice</button>
+            <button type="button" aria-pressed="false"
+              data-message-tip="Mention the products and quantities you’re interested in, plus anything you’d like to ask before ordering.">Cart
+              enquiry</button>
+            <button type="button" aria-pressed="false"
+              data-message-tip="Tell us which product you’re asking about and what you’d like to know about delivery or returns.">Delivery
+              &amp; returns</button>
+          </fieldset>
           <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" type="text" name="name" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+            <label for="f-name">Your name</label>
+            <input id="f-name" type="text" name="name" autocomplete="name" maxlength="100" required
+              aria-describedby="e-name">
             <p class="err" id="e-name"></p>
           </div>
           <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" type="email" name="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
+            <label for="f-email">Email address</label>
+            <input id="f-email" type="email" name="email" autocomplete="email" maxlength="150" required
+              aria-describedby="e-email">
             <p class="err" id="e-email"></p>
           </div>
           <div class="field field--message">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="5" maxlength="2000" required aria-describedby="e-message"></textarea>
+            <label for="f-message">Your message</label>
+            <textarea id="f-message" name="message" rows="4" maxlength="2000" required
+              aria-describedby="messageTip e-message"></textarea>
+            <p class="form__hint" id="messageTip" aria-live="polite">If you have a product in mind, include its name.
+            </p>
             <p class="err" id="e-message"></p>
           </div>
           <div class="form__actions">
             <button class="btn btn--accent" type="submit">Send message</button>
+            <p class="form__reply">We usually reply within a day.</p>
             <p class="form__status" id="formStatus" role="status"></p>
           </div>
         </form>
-        <address class="contact__details">
-          <div>
-            <span>Email</span>
-            <a href="mailto:hello@gearloft.example">hello@gearloft.example</a>
-          </div>
-          <div>
-            <span>Address</span>
-            <p>Connaught Place, New Delhi</p>
-          </div>
-          <div>
-            <span>Hours</span>
-            <p>Monday to Saturday, 9am to 7pm</p>
-          </div>
-        </address>
+        <div class="contact__aside">
+          <address class="contact__details">
+            <a href="mailto:hello@gearloft.example">hello@gearloft.example <span aria-hidden="true">↗</span></a>
+            <p>Connaught Place, New Delhi<br>Monday to Saturday, 9am to 7pm</p>
+          </address>
+          <span class="contact__bubbles" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
   </main>
@@ -160,8 +203,10 @@
       <div class="view__stage">
         <div class="view__media">
           <div id="quickPhoto"></div>
-          <button class="view__nav view__nav--prev" id="quickPrev" type="button" aria-label="Previous product">&larr;</button>
-          <button class="view__nav view__nav--next" id="quickNext" type="button" aria-label="Next product">&rarr;</button>
+          <button class="view__nav view__nav--prev" id="quickPrev" type="button"
+            aria-label="Previous product">&larr;</button>
+          <button class="view__nav view__nav--next" id="quickNext" type="button"
+            aria-label="Next product">&rarr;</button>
         </div>
         <ul class="view__highlights" id="quickHighlights" aria-hidden="true"></ul>
       </div>
@@ -200,4 +245,5 @@
   <script src="js/app.js"></script>
   <script src="js/effects.js"></script>
 </body>
+
 </html>

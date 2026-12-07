@@ -2,6 +2,18 @@
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   const button = form.querySelector('button[type="submit"]');
+  const topics = form.querySelectorAll('[data-message-tip]');
+  const tip = document.getElementById('messageTip');
+  const defaultTip = tip.textContent;
+
+  const selectTopic = (selected) => {
+    topics.forEach((topic) => topic.setAttribute('aria-pressed', topic === selected));
+    tip.textContent = selected?.dataset.messageTip || defaultTip;
+  };
+
+  topics.forEach((topic) => topic.addEventListener('click', () => {
+    selectTopic(topic.getAttribute('aria-pressed') === 'true' ? null : topic);
+  }));
 
   // same rules as server/routes.js (the server is the one that counts)
   const rules = {
@@ -44,6 +56,7 @@
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
       form.reset();
+      selectTopic(null);
       fields.forEach((f) => f.removeAttribute('aria-invalid'));
       say("Thanks! Your message is in. We'll reply within a day.", 'is-ok');
     } catch (err) {
