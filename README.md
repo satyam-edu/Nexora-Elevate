@@ -27,6 +27,9 @@ npm test               # cart logic
 | POST | `/api/contact` | JSON `{name, email, message}`, validated server-side |
 | GET | `/api/health` | Health check |
 
+## Motion
+GSAP + ScrollTrigger and Lenis (CDN). Disabled for users who prefer reduced motion.
+
 ## Build phases
 1. Project foundation
 2. Design system + page structure

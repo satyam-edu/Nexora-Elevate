@@ -221,3 +221,18 @@ body:has(dialog[open]) { overflow: hidden; }
   .quick__body { grid-template-columns: 1fr; }
   .quick__media { min-height: 200px; } .quick__media svg { width: 190px; }
 }
+
+/* ============ MOTION ============ */
+.mask { display: block; overflow: hidden; padding: 0 .1em .12em 0; margin-bottom: -.12em; }
+.mask > span { display: block; }
+html.motion { scroll-behavior: auto; } /* Lenis does the smoothing */
+.motion .grid:not(.in) .card { animation-play-state: paused; }
+.motion .card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .15s ease-out, box-shadow .4s var(--ease); }
+.motion .btn, .motion .cart-btn { transition: translate .25s var(--ease), transform .35s var(--ease), background .25s, color .25s, border-color .25s; }
+/* GSAP owns these; a CSS transition on the same properties would fight it */
+.motion .filter { transition: background .25s, color .25s, border-color .25s; }
+.motion .values li { transition: background .3s; }
+.progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; z-index: 60; pointer-events: none; }
+.cursor { position: fixed; top: -18px; left: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--orange); pointer-events: none; z-index: 70; opacity: 0; transition: opacity .25s, scale .3s var(--ease), background .25s; }
+.cursor.is-on { opacity: 1; }
+.cursor.is-hover { scale: 1.5; background: rgba(255, 106, 20, .14); }
