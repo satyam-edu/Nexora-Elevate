@@ -98,6 +98,7 @@ ul { list-style: none; padding: 0; }
 .section { padding: var(--section) 0; }
 .section--green { background: var(--green); color: var(--bone); }
 .section__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.section__head .lead { margin-top: 1.5rem; }
 
 /* ============ SHOP ============ */
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }

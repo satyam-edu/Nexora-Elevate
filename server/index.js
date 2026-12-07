@@ -6,6 +6,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+app.use('/api', require('./routes'));
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 const port = process.env.PORT || 3000;
