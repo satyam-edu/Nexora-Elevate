@@ -22,11 +22,14 @@ const shopReady = (() => {
       <div class="item__stage">
         <button class="item__open" data-view="${p.id}" aria-label="View ${esc(p.name)}">${photo(p, '', shape !== '')}</button>
         ${p.badge ? `<span class="item__tag">${esc(p.badge)}</span>` : ''}
-        <button class="add" data-add="${p.id}" data-label="+" aria-label="Add ${esc(p.name)} to cart">+</button>
       </div>
       <div class="item__info">
-        <div><h3>${esc(p.name)}</h3><p>${esc(p.specs.replaceAll(' · ', ', '))}</p></div>
-        <span class="price">${money(p.price)}</span>
+        <h3>${esc(p.name)}</h3>
+        <ul class="item__specs">${p.specs.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="item__buy">
+          <span class="price">${money(p.price)}</span>
+          <button class="add" data-add="${p.id}" data-label="+ Add" aria-label="Add ${esc(p.name)} to cart">+ Add</button>
+        </div>
       </div>
     </article>`;
   };
@@ -91,6 +94,17 @@ const shopReady = (() => {
     ['monitor', 'HDR support'],
     ['speaker', 'Smart-home hub'],
   ]);
+  // ponytail: placeholder copy kept in the page; move to the products table if it needs editing without a deploy
+  const info = {
+    controller: { box: 'Controller, USB-C cable, quick start guide', rows: [['Connectivity', 'Bluetooth 5.2, USB-C'], ['Sticks', 'Hall-effect, drift resistant'], ['Battery', 'Up to 40 hours'], ['Works with', 'PC, Android, iOS']] },
+    console: { box: 'Console, 45W charger, carry case', rows: [['Display', '7" OLED touchscreen'], ['Storage', '512GB, microSD slot'], ['Memory', '16GB RAM'], ['Connectivity', 'Wi-Fi, Bluetooth, USB-C']] },
+    headphones: { box: 'Headphones, travel case, USB-C and 3.5mm cables', rows: [['Noise control', 'Adaptive ANC, transparency mode'], ['Drivers', '40mm dynamic'], ['Battery', 'Up to 45 hours'], ['Connectivity', 'Bluetooth, 3.5mm wired']] },
+    headset: { box: 'Headset, USB wireless dongle, boom mic, charging cable', rows: [['Connectivity', '2.4GHz wireless dongle'], ['Sound', '7.1 virtual surround'], ['Microphone', 'Detachable boom'], ['Works with', 'PC, PlayStation']] },
+    keyboard: { box: 'Keyboard, USB-C cable, keycap and switch puller, spare switches', rows: [['Layout', '75%'], ['Switches', 'Hot-swappable mechanical'], ['Build', 'Gasket mount'], ['Lighting', 'Per-key RGB']] },
+    mouse: { box: 'Mouse, USB receiver, USB-C cable', rows: [['Sensor', '26,000 DPI optical'], ['Weight', '58g'], ['Connectivity', '2.4GHz, Bluetooth'], ['Charging', 'USB-C']] },
+    monitor: { box: 'Monitor, stand, power cable, DisplayPort cable', rows: [['Panel', '27" curved QHD, 2560 × 1440'], ['Refresh rate', '165Hz'], ['Colour', 'HDR support'], ['Ports', 'DisplayPort, HDMI']] },
+    speaker: { box: 'Speaker, power adapter, setup guide', rows: [['Connectivity', 'Wi-Fi 6, Bluetooth'], ['Voice', 'Built-in voice assistant'], ['Sound', '360° audio'], ['Smart home', 'Works as a hub']] },
+  };
   const quickPrev = $('quickPrev'), quickNext = $('quickNext');
   let viewQty = 1;
 
@@ -108,7 +122,8 @@ const shopReady = (() => {
     $('quickHighlights').innerHTML = highlights.map((spec) => `<li>${esc(spec)}</li>`).join('');
     const related = [...products.filter((x) => x.category === p.category), ...products.filter((x) => x.category !== p.category)]
       .filter((x) => x.id !== p.id).slice(0, 3);
-    const rows = [['Category', labels[p.category]], ['Highlights', highlights.join(', ')], ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
+    const { box, rows: specRows = [] } = info[p.image] || {};
+    const rows = [['Category', labels[p.category]], ...specRows, ...(box ? [['In the box', box]] : []), ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
     $('quickDetails').innerHTML = `
       <p class="view__price price">${money(p.price)}</p>
       <p class="view__desc">${esc(p.description)}</p>
