@@ -7,7 +7,8 @@ const { config } = require('./db');
 const seed = require('./products');
 
 (async () => {
-  const conn = await mysql.createConnection({ host: config.host, user: config.user, password: config.password, allowPublicKeyRetrieval: config.allowPublicKeyRetrieval, multipleStatements: true });
+  const { database, ...server } = config; // connect without a database: schema.sql creates it
+  const conn = await mysql.createConnection({ ...server, multipleStatements: true });
   await conn.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
   await conn.query(`USE \`${config.database}\``);
   const [[{ n }]] = await conn.query('SELECT COUNT(*) AS n FROM products');

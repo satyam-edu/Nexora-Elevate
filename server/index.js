@@ -9,5 +9,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/api', require('./routes'));
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`Gearloft running on http://localhost:${port}`));
+// listen when run with `node`; on Vercel the app is only exported
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`Gearloft running on http://localhost:${port}`));
+}
+
+module.exports = app;
