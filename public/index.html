@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gearloft — Electronics & Gaming</title>
   <meta name="description" content="Gearloft: curated electronics and gaming gear. Consoles, audio, peripherals and smart tech.">
-  <meta name="theme-color" content="#16403D">
+  <meta name="theme-color" content="#8DB9F0">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/headphones.webp">
+  <link rel="preload" as="image" href="img/hero-headphones.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 
   <header class="nav" id="nav">
     <div class="nav__bar">
-      <a href="#home" class="logo" aria-label="Gearloft home"><img class="logo__dark" src="img/logo.webp" alt="" width="128" height="127"><img class="logo__light" src="img/logo-light.webp" alt="" width="128" height="127">gearloft</a>
+      <a href="#home" class="logo" aria-label="Gearloft home"><span class="logo__mark" aria-hidden="true"></span>gearloft</a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#shop">Shop</a>
         <a href="#why">Why us</a>
@@ -44,14 +44,14 @@
         <h1>Gear that earns its place on your desk</h1>
         <p>Consoles, audio and peripherals we have picked one by one. Delivered in 48 hours with a two-year warranty.</p>
         <div class="hero__cta">
-          <a href="#shop" class="btn btn--light">Shop all gear</a>
+          <a href="#shop" class="btn btn--accent">Shop all gear</a>
           <button class="btn btn--line" id="heroView" data-view="3">View this one</button>
         </div>
       </div>
 
       <div class="hero__stage">
         <div class="hero__float" id="heroFloat">
-          <img id="heroImg" src="img/headphones.webp" alt="Halo ANC Headphones in sage green" width="1087" height="1400" fetchpriority="high">
+          <img id="heroImg" src="img/hero-headphones.webp" alt="Halo ANC Headphones in blue" width="1440" height="1440" fetchpriority="high">
         </div>
       </div>
 
@@ -88,7 +88,9 @@
       <div class="container why__grid">
         <div class="why__intro">
           <h2>We sell less, so you can choose faster</h2>
-          <div class="why__stage"><img src="img/why-retouched.webp" alt="A game controller, headphones and a mouse side by side" width="1800" height="1033" loading="lazy"></div>
+          <div class="why__stage">
+            <img src="img/why-v2.webp" srcset="img/why-v2-sm.webp 640w, img/why-v2.webp 1280w" sizes="(max-width: 900px) 92vw, (max-width: 1440px) 43vw, 612px" alt="A game controller, headphones and a mouse side by side" width="1280" height="735" loading="lazy" decoding="async">
+          </div>
         </div>
         <dl class="why__list">
           <div><dt>Tested before it is listed</dt><dd>Someone on our team uses every product for two weeks. If it annoys us, you will not see it here.</dd></div>

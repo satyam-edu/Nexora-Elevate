@@ -28,7 +28,7 @@ const shopReady = (() => {
         <ul class="item__specs">${p.specs.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="item__buy">
           <span class="price">${money(p.price)}</span>
-          <button class="add" data-add="${p.id}" data-label="+ Add" aria-label="Add ${esc(p.name)} to cart">+ Add</button>
+          <button class="btn btn--accent add" type="button" data-add="${p.id}" data-label="+ Add" aria-label="Add ${esc(p.name)} to cart">+ Add</button>
         </div>
       </div>
     </article>`;
@@ -41,6 +41,11 @@ const shopReady = (() => {
 
   /* ---------- hero picks ---------- */
   const heroImg = $('heroImg');
+  const initialHero = {
+    key: document.querySelector('.pick[aria-pressed="true"]').dataset.hero,
+    src: heroImg.getAttribute('src'),
+    alt: heroImg.alt,
+  };
   let heroTimer;
   const showHero = (key) => {
     const p = products.find((x) => x.image === key);
@@ -52,8 +57,9 @@ const shopReady = (() => {
     heroImg.classList.add('is-out');
     clearTimeout(heroTimer);
     heroTimer = setTimeout(() => {
-      heroImg.src = `img/${key}.webp`;
-      heroImg.alt = p.name;
+      const image = key === initialHero.key ? initialHero : { src: `img/${key}.webp`, alt: p.name };
+      heroImg.src = image.src;
+      heroImg.alt = image.alt;
       heroImg.decode().catch(() => {}).then(() => heroImg.classList.remove('is-out'));
     }, 260);
   };
