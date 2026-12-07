@@ -81,6 +81,16 @@
 
   /* ---------- product view ---------- */
   const labels = { gaming: 'Gaming', audio: 'Audio', peripherals: 'Desk setup', smart: 'Smart home' };
+  const extraHighlights = new Map([
+    ['controller', 'Haptic triggers'],
+    ['console', 'Portable play'],
+    ['headphones', 'Studio-tuned sound'],
+    ['headset', 'Detachable mic'],
+    ['keyboard', 'Gasket mount'],
+    ['mouse', 'Wireless'],
+    ['monitor', 'HDR support'],
+    ['speaker', 'Smart-home hub'],
+  ]);
   const quickPrev = $('quickPrev'), quickNext = $('quickNext');
   let viewQty = 1;
 
@@ -94,9 +104,11 @@
     $('quickPhoto').innerHTML = photo(p, p.name, true);
     $('quickTitle').textContent = p.name;
 
+    const highlights = [...p.specs.split(' · ').map((spec) => spec.trim()), extraHighlights.get(p.image)].filter(Boolean);
+    $('quickHighlights').innerHTML = highlights.map((spec) => `<li>${esc(spec)}</li>`).join('');
     const related = [...products.filter((x) => x.category === p.category), ...products.filter((x) => x.category !== p.category)]
       .filter((x) => x.id !== p.id).slice(0, 3);
-    const rows = [['Category', labels[p.category]], ['Highlights', p.specs.replaceAll(' · ', ', ')], ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
+    const rows = [['Category', labels[p.category]], ['Highlights', highlights.join(', ')], ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
     $('quickDetails').innerHTML = `
       <p class="view__price price">${money(p.price)}</p>
       <p class="view__desc">${esc(p.description)}</p>

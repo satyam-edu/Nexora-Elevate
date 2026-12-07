@@ -145,9 +145,12 @@
     <button class="close" data-close aria-label="Close">×</button>
     <div class="sheet__body" id="quickBody">
       <div class="view__stage">
-        <div id="quickPhoto"></div>
-        <button class="view__nav view__nav--prev" id="quickPrev" type="button" aria-label="Previous product">&larr;</button>
-        <button class="view__nav view__nav--next" id="quickNext" type="button" aria-label="Next product">&rarr;</button>
+        <div class="view__media">
+          <div id="quickPhoto"></div>
+          <button class="view__nav view__nav--prev" id="quickPrev" type="button" aria-label="Previous product">&larr;</button>
+          <button class="view__nav view__nav--next" id="quickNext" type="button" aria-label="Next product">&rarr;</button>
+        </div>
+        <ul class="view__highlights" id="quickHighlights" aria-hidden="true"></ul>
       </div>
       <div class="view__info" id="quickInfo">
         <h2 id="quickTitle" aria-live="polite"></h2>
