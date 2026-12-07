@@ -182,7 +182,7 @@ address span { color: var(--muted); }
 dialog { border: 0; padding: 0; background: var(--bone); color: var(--green); }
 dialog::backdrop { background: rgba(9, 28, 26, .62); backdrop-filter: blur(5px); }
 body:has(dialog[open]) { overflow: hidden; }
-.close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bone); font-size: 1.35rem; line-height: 1; }
+.close, .view__nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bone); font-size: 1.35rem; line-height: 1; }
 .close:hover { border-color: var(--green); }
 
 /* product view */
@@ -192,6 +192,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .sheet__body { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: 100%; height: 100%; }
 .view__stage { position: relative; background: var(--green); min-height: 0; }
 .view__stage img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 36px 30px rgba(0, 0, 0, .4)); }
+.view__nav { position: absolute; top: 50%; translate: 0 -50%; color: var(--green); }
+.view__nav--prev { left: clamp(.5rem, 1.5vw, 1rem); }
+.view__nav--next { right: clamp(.5rem, 1.5vw, 1rem); }
+.view__nav:hover { background: var(--orange); color: var(--on-orange); }
 .view__info { overflow-y: auto; padding: clamp(1.5rem, 3.5vw, 3rem); }
 .view__info h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-right: 2.5rem; }
 .view__price { margin-top: .6rem; font-size: 1.5rem; }

@@ -81,35 +81,41 @@
 
   /* ---------- product view ---------- */
   const labels = { gaming: 'Gaming', audio: 'Audio', peripherals: 'Desk setup', smart: 'Smart home' };
+  const quickPrev = $('quickPrev'), quickNext = $('quickNext');
   let viewQty = 1;
 
   const openQuick = (p) => {
     viewQty = 1;
+    const index = products.indexOf(p);
+    const count = products.length;
+    quickPrev.hidden = quickNext.hidden = count < 2;
+    quickPrev.dataset.view = products[(index + count - 1) % count].id;
+    quickNext.dataset.view = products[(index + 1) % count].id;
+    $('quickPhoto').innerHTML = photo(p, p.name, true);
+    $('quickTitle').textContent = p.name;
+
     const related = [...products.filter((x) => x.category === p.category), ...products.filter((x) => x.category !== p.category)]
       .filter((x) => x.id !== p.id).slice(0, 3);
     const rows = [['Category', labels[p.category]], ['Highlights', p.specs.replaceAll(' · ', ', ')], ['Delivery', 'Within 48 hours'], ['Warranty', '2 years'], ['Returns', 'Free for 30 days']];
-    $('quickBody').innerHTML = `
-      <div class="view__stage">${photo(p, p.name, true)}</div>
-      <div class="view__info">
-        <h2 id="quickTitle">${esc(p.name)}</h2>
-        <p class="view__price price">${money(p.price)}</p>
-        <p class="view__desc">${esc(p.description)}</p>
-        <div class="view__buy">
-          <div class="qty">
-            <button data-step="-1" aria-label="Decrease quantity">−</button>
-            <span id="viewQty" aria-live="polite">1</span>
-            <button data-step="1" aria-label="Increase quantity">+</button>
-          </div>
-          <button class="btn btn--accent" data-add="${p.id}" data-from-view>Add to cart</button>
+    $('quickDetails').innerHTML = `
+      <p class="view__price price">${money(p.price)}</p>
+      <p class="view__desc">${esc(p.description)}</p>
+      <div class="view__buy">
+        <div class="qty">
+          <button data-step="-1" aria-label="Decrease quantity">−</button>
+          <span id="viewQty" aria-live="polite">1</span>
+          <button data-step="1" aria-label="Increase quantity">+</button>
         </div>
-        <dl class="specs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        <div class="view__more">
-          <h3>You might also like</h3>
-          <ul>${related.map((r) => `<li><button data-view="${r.id}">${photo(r)}${esc(r.name)}</button></li>`).join('')}</ul>
-        </div>
+        <button class="btn btn--accent" data-add="${p.id}" data-from-view>Add to cart</button>
+      </div>
+      <dl class="specs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="view__more">
+        <h3>You might also like</h3>
+        <ul>${related.map((r) => `<li><button data-view="${r.id}">${photo(r)}${esc(r.name)}</button></li>`).join('')}</ul>
       </div>`;
     if (!quick.open) quick.showModal();
     $('quickBody').scrollTop = 0;
+    $('quickInfo').scrollTop = 0;
   };
 
   /* ---------- cart ---------- */
