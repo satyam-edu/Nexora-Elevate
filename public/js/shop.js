@@ -1,4 +1,4 @@
-(() => {
+const shopReady = (() => {
   const $ = (id) => document.getElementById(id);
   const grid = $('productGrid'), quick = $('quickView'), drawer = $('cartDrawer');
   const money = (n) => `₹${n.toLocaleString('en-IN')}`;
@@ -235,5 +235,5 @@
   [quick, drawer].forEach((dlg) => dlg.addEventListener('click', (e) => e.target === dlg && dlg.close()));
 
   renderCart();
-  load();
+  return load();
 })();

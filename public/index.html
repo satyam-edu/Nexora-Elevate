@@ -99,17 +99,12 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section" id="contact" aria-labelledby="contactTitle">
       <div class="container contact">
-        <div class="contact__intro">
-          <h2>Not sure what to pick?</h2>
-          <p>Tell us how you play or work. We reply within a day.</p>
-          <address>
-            <a href="mailto:hello@gearloft.example">hello@gearloft.example</a>
-            <span>12 Circuit Lane, Bengaluru</span>
-            <span>Monday to Saturday, 9am to 7pm</span>
-          </address>
-        </div>
+        <header class="contact__intro">
+          <h2 id="contactTitle">Get in touch</h2>
+          <p>Questions about gear or an order enquiry? We’ll reply within a day.</p>
+        </header>
         <form class="form" id="contactForm" novalidate>
           <div class="field">
             <label for="f-name">Name</label>
@@ -121,19 +116,35 @@
             <input id="f-email" type="email" name="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
             <p class="err" id="e-email"></p>
           </div>
-          <div class="field">
+          <div class="field field--message">
             <label for="f-message">Message</label>
             <textarea id="f-message" name="message" rows="5" maxlength="2000" required aria-describedby="e-message"></textarea>
             <p class="err" id="e-message"></p>
           </div>
-          <button class="btn btn--accent" type="submit">Send message</button>
-          <p class="form__status" id="formStatus" role="status"></p>
+          <div class="form__actions">
+            <button class="btn btn--accent" type="submit">Send message</button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </div>
         </form>
+        <address class="contact__details">
+          <div>
+            <span>Email</span>
+            <a href="mailto:hello@gearloft.example">hello@gearloft.example</a>
+          </div>
+          <div>
+            <span>Address</span>
+            <p>Connaught Place, New Delhi</p>
+          </div>
+          <div>
+            <span>Hours</span>
+            <p>Monday to Saturday, 9am to 7pm</p>
+          </div>
+        </address>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="footer">
     <div class="container">
       <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#why">Why us</a><a href="#contact">Contact</a></nav>
       <p>© <span id="year"></span> Gearloft. A fictional store built for the Nexora Elevate assessment.</p>
