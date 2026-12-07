@@ -54,20 +54,24 @@ h2 { font-size: clamp(2.1rem, 4.4vw, 3.75rem); }
 }
 /* background lives on a pseudo-element so the blur doesn't trap the mobile menu */
 .nav__bar::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: rgba(236, 231, 221, .9); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 12px 32px -12px rgba(11, 36, 34, .35), inset 0 0 0 1px rgba(255, 255, 255, .5); opacity: 0; transition: opacity .45s; }
-.nav.is-scrolled .nav__bar { width: min(780px, 100% - 24px); height: 62px; margin-top: 14px; padding: 0 9px 0 28px; border-radius: 31px; color: var(--green); }
+.nav.is-scrolled .nav__bar { width: min(780px, 100% - 24px); height: 62px; margin-top: 14px; padding: 0 9px 0 22px; border-radius: 31px; color: var(--green); }
 .nav.is-scrolled .nav__bar::before { opacity: 1; }
-.nav__links { display: flex; gap: 2rem; font-size: .95rem; font-weight: 500; }
+.nav__links { display: flex; gap: 1.75rem; color: var(--green); /* sits on the bone column */ font-size: .95rem; font-weight: 500; }
 .nav__links a { padding: .4rem 0; opacity: .92; transition: opacity .2s; }
 .nav__links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
-.logo { font-size: 1.7rem; font-stretch: 125%; font-weight: 750; letter-spacing: -.05em; color: var(--green); transition: font-size .7s var(--ease); }
+.logo { font-size: 1.7rem; font-stretch: 125%; font-weight: 750; letter-spacing: -.05em; justify-self: start; transition: font-size .7s var(--ease); }
 .nav.is-scrolled .logo { font-size: 1.35rem; }
 .logo { display: inline-flex; align-items: center; gap: .4em; }
 .logo img { width: 1.5em; height: 1.5em; object-fit: contain; }
 .logo__light { display: none; }
+/* green gear would vanish on the dark top of the page and menu: use the bone one */
+.nav:not(.is-scrolled) .logo__dark, .nav.is-open .logo__dark { display: none; }
+.nav:not(.is-scrolled) .logo__light, .nav.is-open .logo__light { display: block; }
 .nav__actions { justify-self: end; display: flex; align-items: center; gap: .6rem; }
-.cart-btn { display: inline-flex; align-items: center; gap: .6rem; height: 44px; padding: 0 .5rem 0 1.15rem; border: 0; border-radius: 999px; background: var(--bone); color: var(--green); font-weight: 550; font-size: .92rem; transition: background-color .4s, color .4s; }
+.cart-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--bone); color: var(--green); transition: background-color .4s, color .4s; }
 .nav.is-scrolled .cart-btn { background: var(--green); color: var(--bone); }
-.cart-btn__count { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 999px; background: var(--orange); color: var(--on-orange); font-size: .8rem; font-weight: 700; }
+.cart-btn__count { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--orange); color: var(--on-orange); font-size: .7rem; font-weight: 700; line-height: 1; }
+.cart-btn__count[hidden] { display: none; }
 .burger { display: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: none; position: relative; }
 .burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease), top .3s var(--ease); }
 .burger span:first-child { top: 17px; } .burger span:last-child { top: 24px; }
@@ -244,15 +248,12 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .nav__bar { grid-template-columns: auto 1fr; height: 76px; }
   .nav.is-scrolled .nav__bar { width: calc(100% - 20px); height: 60px; margin-top: 10px; padding: 0 8px 0 20px; }
-  .logo { grid-row: 1; grid-column: 1; color: inherit; font-size: 1.45rem; }
+  .logo { grid-row: 1; grid-column: 1; font-size: 1.45rem; }
   .nav__actions { grid-row: 1; grid-column: 2; }
   .burger { display: block; }
   .nav__links { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; background: var(--green); color: var(--bone); font-size: 2.2rem; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
   .nav.is-open .nav__links { opacity: 1; visibility: visible; }
   .nav.is-open .nav__bar { color: var(--bone); }
-  /* green gear would vanish on the dark top bar and menu: use the bone one */
-  .nav:not(.is-scrolled) .logo__dark, .nav.is-open .logo__dark { display: none; }
-  .nav:not(.is-scrolled) .logo__light, .nav.is-open .logo__light { display: block; }
   .nav.is-open .nav__bar::before { opacity: 0; }
   .nav.is-open .cart-btn { visibility: hidden; }
 

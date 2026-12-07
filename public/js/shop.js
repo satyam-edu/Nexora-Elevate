@@ -121,7 +121,10 @@
 
   function renderCart() {
     const lines = products.filter((p) => cart[p.id]);
-    $('cartCount').textContent = Cart.count(cart);
+    const count = Cart.count(cart);
+    $('cartCount').textContent = count;
+    $('cartCount').hidden = !count;
+    $('cartBtn').setAttribute('aria-label', `Open cart, ${count} item${count === 1 ? '' : 's'}`);
     $('cartItems').innerHTML = lines.length ? lines.map((p) => `
       <li class="line">
         ${photo(p)}

@@ -18,14 +18,17 @@
 
   <header class="nav" id="nav">
     <div class="nav__bar">
+      <a href="#home" class="logo" aria-label="Gearloft home"><img class="logo__dark" src="img/logo.webp" alt="" width="128" height="127"><img class="logo__light" src="img/logo-light.webp" alt="" width="128" height="127">gearloft</a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#shop">Shop</a>
         <a href="#why">Why us</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#home" class="logo" aria-label="Gearloft home"><img class="logo__dark" src="img/logo.webp" alt="" width="128" height="127"><img class="logo__light" src="img/logo-light.webp" alt="" width="128" height="127">gearloft</a>
       <div class="nav__actions">
-        <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span class="cart-btn__count" id="cartCount">0</span></button>
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+          <span class="cart-btn__count" id="cartCount" hidden>0</span>
+        </button>
         <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
