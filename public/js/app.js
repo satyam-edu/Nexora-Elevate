@@ -34,6 +34,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       section: section.id,
       offset: -section.getBoundingClientRect().top,
       category: document.querySelector('#filters .is-active').dataset.cat,
+      shelfScroll: document.getElementById('productGrid').scrollLeft,
     };
     try { sessionStorage.setItem(key, JSON.stringify(position)); } catch { /* storage is optional */ }
   });
@@ -69,6 +70,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     await document.fonts.ready;
     await new Promise(requestAnimationFrame);
     if (!restoring) return;
+    document.getElementById('productGrid').scrollLeft = position.shelfScroll || 0;
     const top = window.scrollY + section.getBoundingClientRect().top + position.offset;
     window.scrollTo({ top, behavior: 'instant' });
     stopRestoring();

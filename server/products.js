@@ -8,4 +8,6 @@ module.exports = [
   { name: 'Glide Wireless Mouse', category: 'peripherals', price: 4999, description: 'Featherweight 58g mouse with a 26K DPI sensor.', specs: '58g · 26K DPI', badge: null, image: 'mouse' },
   { name: 'Orbit 27" 165Hz Monitor', category: 'peripherals', price: 24999, description: 'QHD IPS display with 1ms response and HDR support.', specs: '27" QHD · 165Hz', badge: null, image: 'monitor' },
   { name: 'Beacon Smart Speaker', category: 'smart', price: 8499, description: 'Room-filling sound with voice control and smart-home hub built in.', specs: 'Wi-Fi 6 · Voice', badge: 'New', image: 'speaker' },
+  { name: 'Panorama PC Cabinet', category: 'peripherals', price: 24999, description: 'White chassis for a custom PC build, with panoramic glass and an integrated display.', specs: 'Panoramic glass · Built-in display', badge: 'New', image: 'cabinet' },
+  { name: 'iPhone 18 Pro', category: 'smart', price: 129999, description: 'A burgundy iPhone 18 Pro concept based on the supplied render. Price and details are for the Gearloft demo.', specs: 'Burgundy concept · Triple-camera design', badge: 'Concept', image: 'iphone-18-pro' },
 ];

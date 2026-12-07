@@ -1,6 +1,7 @@
 const shopReady = (() => {
   const $ = (id) => document.getElementById(id);
   const grid = $('productGrid'), quick = $('quickView'), drawer = $('cartDrawer');
+  const catalog = $('catalogDialog'), catalogGrid = $('catalogGrid');
   const money = (n) => `₹${n.toLocaleString('en-IN')}`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -23,21 +24,24 @@ const shopReady = (() => {
     ['mouse', '4.3'],
     ['monitor', '4.8'],
     ['speaker', '4.1'],
+    ['cabinet', '4.5'],
+    ['iphone-18-pro', '4.6'],
   ]);
+  const sampleDiscounts = new Map([['controller', 10], ['keyboard', 15]]);
 
-  const item = (p, i, cat) => {
-    // the "everything" view gets an editorial layout; filtered views stay even
-    const shape = cat !== 'all' ? '' : p.image === 'controller' ? ' item--lead' : p.image === 'monitor' ? ' item--wide' : '';
+  const item = (p, i, featured = false) => {
     const rating = sampleRatings.get(p.image);
+    const discount = featured ? sampleDiscounts.get(p.image) : undefined;
     return `
-    <article class="item${shape}" style="--i:${i}">
+    <article class="item${featured ? ' item--trending' : ''}" style="--i:${i}">
       <div class="item__stage">
-        <button class="item__open" data-view="${p.id}" aria-label="View ${esc(p.name)}">${photo(p, '', shape !== '')}</button>
+        <button class="item__open" data-view="${p.id}" aria-label="View ${esc(p.name)}">${photo(p, '', featured)}</button>
         ${p.badge ? `<span class="item__tag">${esc(p.badge)}</span>` : ''}
         ${rating ? `<span class="item__rating" role="img" aria-label="Sample rating: ${rating} out of 5">★ ${rating}</span>` : ''}
+        ${discount ? `<span class="item__discount">${discount}% off</span>` : ''}
       </div>
       <div class="item__info">
-        <h3>${esc(p.name)}</h3>
+        <h4>${esc(p.name)}</h4>
         <ul class="item__specs">${p.specs.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="item__buy">
           <span class="price">${money(p.price)}</span>
@@ -47,10 +51,32 @@ const shopReady = (() => {
     </article>`;
   };
 
+  const shelfPrev = $('shelfPrev'), shelfNext = $('shelfNext'), viewAll = $('shelfViewAll');
+  const syncSlider = () => {
+    shelfPrev.disabled = grid.scrollLeft <= 1;
+    shelfNext.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 1;
+  };
+
   const render = (cat = 'all') => {
     const list = cat === 'all' ? products : products.filter((p) => p.category === cat);
-    grid.innerHTML = list.length ? list.map((p, i) => item(p, i, cat)).join('') : '<p class="grid__status">Nothing here yet.</p>';
+    grid.innerHTML = list.length ? list.map((p, i) => item(p, i)).join('') : '<p class="grid__status">Nothing here yet.</p>';
+    grid.scrollLeft = 0;
+    syncSlider();
   };
+
+  const slide = (direction) => {
+    const card = grid.querySelector('.item');
+    if (!card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(grid).columnGap);
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    grid.scrollBy({ left: step * direction, behavior });
+  };
+  shelfPrev.addEventListener('click', () => slide(-1));
+  shelfNext.addEventListener('click', () => slide(1));
+  grid.addEventListener('scroll', syncSlider, { passive: true });
+  new ResizeObserver(syncSlider).observe(grid);
+
+  viewAll.addEventListener('click', () => catalog.showModal());
 
   /* ---------- hero picks ---------- */
   const heroImg = $('heroImg');
@@ -73,7 +99,7 @@ const shopReady = (() => {
       const image = key === initialHero.key ? initialHero : { src: `img/${key}.webp`, alt: p.name };
       heroImg.src = image.src;
       heroImg.alt = image.alt;
-      heroImg.decode().catch(() => {}).then(() => heroImg.classList.remove('is-out'));
+      heroImg.decode().catch(() => { }).then(() => heroImg.classList.remove('is-out'));
     }, 260);
   };
 
@@ -82,12 +108,18 @@ const shopReady = (() => {
       const res = await fetch('/api/products');
       if (!res.ok) throw new Error(res.status);
       products = await res.json();
+      catalogGrid.innerHTML = products.length ? products.map((p, i) => item(p, i)).join('') : '<p class="grid__status">No products available.</p>';
+      const trending = products.filter((p) => p.badge === 'Bestseller' || p.badge === 'Popular');
+      $('trendingGrid').innerHTML = trending.map((p, i) => item(p, i, true)).join('');
+      $('trending').hidden = !trending.length;
       const picked = document.querySelector('.pick[aria-pressed="true"]').dataset.hero;
       $('heroPrice').textContent = money(products.find((p) => p.image === picked)?.price ?? 0);
       render(document.querySelector('.filter.is-active').dataset.cat);
       renderCart();
     } catch {
-      grid.innerHTML = '<p class="grid__status">Couldn\'t load products. <button class="link" data-retry>Try again</button></p>';
+      const error = '<p class="grid__status">Couldn\'t load products. <button class="link" data-retry>Try again</button></p>';
+      grid.innerHTML = catalogGrid.innerHTML = error;
+      syncSlider();
     }
   }
 
@@ -102,7 +134,7 @@ const shopReady = (() => {
   });
 
   /* ---------- product view ---------- */
-  const labels = { gaming: 'Gaming', audio: 'Audio', peripherals: 'Desk setup', smart: 'Smart home' };
+  const labels = { gaming: 'Gaming', audio: 'Audio', peripherals: 'Desk setup', smart: 'Smart tech' };
   const extraHighlights = new Map([
     ['controller', 'Haptic triggers'],
     ['console', 'Portable play'],
@@ -112,6 +144,8 @@ const shopReady = (() => {
     ['mouse', 'Wireless'],
     ['monitor', 'HDR support'],
     ['speaker', 'Smart-home hub'],
+    ['cabinet', 'Chassis only'],
+    ['iphone-18-pro', 'Demo listing'],
   ]);
   // ponytail: placeholder copy kept in the page; move to the products table if it needs editing without a deploy
   const info = {
@@ -123,6 +157,8 @@ const shopReady = (() => {
     mouse: { box: 'Mouse, USB receiver, USB-C cable', rows: [['Sensor', '26,000 DPI optical'], ['Weight', '58g'], ['Connectivity', '2.4GHz, Bluetooth'], ['Charging', 'USB-C']] },
     monitor: { box: 'Monitor, stand, power cable, DisplayPort cable', rows: [['Panel', '27" curved QHD, 2560 × 1440'], ['Refresh rate', '165Hz'], ['Colour', 'HDR support'], ['Ports', 'DisplayPort, HDMI']] },
     speaker: { box: 'Speaker, power adapter, setup guide', rows: [['Connectivity', 'Wi-Fi 6, Bluetooth'], ['Voice', 'Built-in voice assistant'], ['Sound', '360° audio'], ['Smart home', 'Works as a hub']] },
+    cabinet: { box: 'PC cabinet', rows: [['Finish', 'White'], ['Panels', 'Panoramic glass'], ['Display', 'Built into the chassis']] },
+    'iphone-18-pro': { rows: [['Finish shown', 'Burgundy'], ['Listing', 'Demo concept']] },
   };
   const quickPrev = $('quickPrev'), quickNext = $('quickNext');
   let viewQty = 1;
@@ -253,7 +289,7 @@ const shopReady = (() => {
       t.textContent = t.classList.contains('add') ? '✓' : 'Added to cart';
       clearTimeout(t.timer);
       t.timer = setTimeout(() => { t.textContent = label; }, 1200);
-      if (t.classList.contains('add') && !matchMedia('(prefers-reduced-motion: reduce)').matches) flyToCart(t);
+      if (t.classList.contains('add') && !catalog.open && !matchMedia('(prefers-reduced-motion: reduce)').matches) flyToCart(t);
       else bumpCount();
     } else if (d.view) { const p = find(d.view); if (p) openQuick(p); }
     else if (d.hero) showHero(d.hero);
@@ -266,7 +302,7 @@ const shopReady = (() => {
 
   $('cartBtn').addEventListener('click', () => drawer.showModal());
   // click on the backdrop closes
-  [quick, drawer].forEach((dlg) => dlg.addEventListener('click', (e) => e.target === dlg && dlg.close()));
+  [quick, drawer, catalog].forEach((dlg) => dlg.addEventListener('click', (e) => e.target === dlg && dlg.close()));
 
   renderCart();
   return load();

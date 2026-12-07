@@ -11,7 +11,7 @@ A responsive store website for a fictional electronics and gaming brand, built a
 |---|---|
 | Homepage | Interactive hero where visitors switch the featured product, plus "Why us" |
 | Navigation bar | Frosted floating bar on scroll and a full-screen menu on small screens |
-| 6+ products | 8 products with category filters, a browsable quick view, and a cart drawer |
+| 6+ products | 10 products with category filters, a browsable quick view, and a cart drawer |
 | Contact section | Validated form that saves to MySQL and accepts cart enquiries |
 | Responsive design | Checked at 320, 375, 768, 1024 and 1440px |
 | Backend / database | Node.js, Express REST API, MySQL |
@@ -27,11 +27,13 @@ Needs Node.js 18+ and, for persistence, a running MySQL server.
 ```bash
 npm install
 cp .env.example .env   # set DB_PASSWORD
-npm run db:setup       # creates the `gearloft` database and tables, seeds 8 products
+npm run db:setup       # creates the `gearloft` database and tables, adds missing products
 npm start              # http://localhost:3000
 ```
 
 **No MySQL?** Skip `db:setup` and run `npm start`. The site uses built-in sample data, and contact messages are held in memory only (lost on restart).
+
+For an existing database, rerun `npm run db:setup` to add missing catalog items while preserving existing rows.
 
 For a hosted MySQL-compatible database, set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `DB_SSL` as needed. The root `index.js` exports the Express app for Vercel.
 

@@ -85,18 +85,33 @@
       <div class="container">
         <header class="shop__head">
           <h2>The shelf</h2>
+        </header>
+        <section class="shelf__section" id="trending" aria-labelledby="trendingTitle" hidden>
+          <h3 id="trendingTitle">Trending</h3>
+          <div class="grid shelf__trending" id="trendingGrid"></div>
+        </section>
+        <section class="shelf__section" aria-labelledby="categoryTitle">
+          <header class="shelf__browse-head">
+            <h3 id="categoryTitle">Shop by category</h3>
+            <div class="shelf__actions">
+              <div class="shelf__arrows">
+                <button class="shelf__arrow" id="shelfPrev" type="button" aria-label="Previous products" aria-controls="productGrid" disabled>&larr;</button>
+                <button class="shelf__arrow" id="shelfNext" type="button" aria-label="Next products" aria-controls="productGrid" disabled>&rarr;</button>
+              </div>
+              <button class="btn btn--line shelf__all" id="shelfViewAll" type="button" aria-haspopup="dialog" aria-controls="catalogDialog">View all</button>
+            </div>
+          </header>
           <div class="filters" id="filters" role="group" aria-label="Filter products">
             <button class="filter is-active" data-cat="all" aria-pressed="true">Everything</button>
             <button class="filter" data-cat="gaming" aria-pressed="false">Gaming</button>
             <button class="filter" data-cat="audio" aria-pressed="false">Audio</button>
             <button class="filter" data-cat="peripherals" aria-pressed="false">Desk setup</button>
-            <button class="filter" data-cat="smart" aria-pressed="false">Smart home</button>
+            <button class="filter" data-cat="smart" aria-pressed="false">Smart tech</button>
           </div>
-        </header>
-        <div class="grid" id="productGrid" aria-live="polite">
-          <p class="grid__status">Loading products…</p>
-        </div>
-
+          <div class="grid shelf__slider" id="productGrid" aria-live="polite">
+            <p class="grid__status">Loading products…</p>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -196,6 +211,18 @@
     </div>
     <p class="footer__mark" aria-hidden="true">gearloft</p>
   </footer>
+
+  <dialog class="sheet catalog" id="catalogDialog" aria-labelledby="catalogTitle">
+    <div class="catalog__head">
+      <h2 id="catalogTitle">All products</h2>
+      <button class="close" type="button" data-close aria-label="Close catalog" autofocus>×</button>
+    </div>
+    <div class="catalog__body">
+      <div class="grid catalog__grid" id="catalogGrid" aria-live="polite">
+        <p class="grid__status">Loading products…</p>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="sheet" id="quickView" aria-labelledby="quickTitle">
     <button class="close" data-close aria-label="Close">×</button>
