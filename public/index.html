@@ -4,8 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gearloft — Electronics & Gaming</title>
+  <meta name="description" content="Gearloft: curated electronics and gaming gear. Consoles, audio, peripherals and smart tech.">
+  <meta name="theme-color" content="#16403D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Gearloft</h1>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo" aria-label="Gearloft home">Gear<em>loft</em></a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#why">Why us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span class="cart-btn__count" id="cartCount">0</span></button>
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">New season · Electronics &amp; gaming</p>
+          <h1 class="display">Gear up for<br>the <em>next level.</em></h1>
+          <p class="lead">Hand-picked consoles, audio, peripherals and smart tech. Fast shipping, honest prices, two-year warranty.</p>
+          <div class="hero__cta">
+            <a href="#shop" class="btn btn--accent">Shop the collection</a>
+            <a href="#contact" class="btn btn--ghost">Talk to us</a>
+          </div>
+          <dl class="stats">
+            <div><dt>2,400+</dt><dd>Happy gamers</dd></div>
+            <div><dt>48h</dt><dd>Delivery</dd></div>
+            <div><dt>2 yr</dt><dd>Warranty</dd></div>
+          </dl>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__panel">
+            <svg viewBox="0 0 320 200" class="hero__pad" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M92 44h136c28 0 44 22 54 62l10 42c4 18-8 34-26 34-12 0-20-6-28-18l-12-18H94l-12 18c-8 12-16 18-28 18-18 0-30-16-26-34l10-42c10-40 26-62 54-62z"/>
+              <path d="M82 84v28M68 98h28"/>
+              <circle cx="232" cy="88" r="5"/><circle cx="250" cy="104" r="5"/><circle cx="214" cy="104" r="5"/><circle cx="232" cy="120" r="5"/>
+              <circle cx="130" cy="130" r="10"/><circle cx="190" cy="130" r="10"/>
+            </svg>
+            <span class="chip chip--a">Wireless · 40h battery</span>
+            <span class="chip chip--b">Haptic triggers</span>
+          </div>
+          <div class="hero__tag"><span>From</span><strong>$59</strong></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Consoles</span><span>Headsets</span><span>Keyboards</span><span>Monitors</span><span>Smart home</span><span>Controllers</span>
+          <span>Consoles</span><span>Headsets</span><span>Keyboards</span><span>Monitors</span><span>Smart home</span><span>Controllers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">The collection</p>
+          <h2 class="h2">Built for play,<br><em>made to last.</em></h2>
+        </header>
+        <div class="filters" id="filters" role="group" aria-label="Filter products">
+          <button class="filter is-active" data-cat="all">All</button>
+          <button class="filter" data-cat="gaming">Gaming</button>
+          <button class="filter" data-cat="audio">Audio</button>
+          <button class="filter" data-cat="peripherals">Peripherals</button>
+          <button class="filter" data-cat="smart">Smart tech</button>
+        </div>
+        <div class="grid" id="productGrid" aria-live="polite">
+          <p class="grid__status">Loading products…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section section--green" id="why">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--light">Why Gearloft</p>
+          <h2 class="h2">Less hype.<br><em>More hardware.</em></h2>
+        </header>
+        <ul class="values">
+          <li><span class="values__n">01</span><h3>Curated, not crowded</h3><p>Every product is tested by our team before it reaches the shelf.</p></li>
+          <li><span class="values__n">02</span><h3>Ships in 48 hours</h3><p>Order today, play this week. Free returns for 30 days.</p></li>
+          <li><span class="values__n">03</span><h3>Two-year warranty</h3><p>Covered on everything we sell, with real humans on support.</p></li>
+          <li><span class="values__n">04</span><h3>Fair prices</h3><p>No fake discounts. The price you see is the price you pay.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <header class="section__head">
+          <p class="eyebrow">Get in touch</p>
+          <h2 class="h2">Questions?<br><em>Let's talk.</em></h2>
+          <p class="lead">Need help choosing gear or tracking an order? Send a message and we'll reply within a day.</p>
+          <ul class="contact__info">
+            <li><span>Email</span>hello@gearloft.example</li>
+            <li><span>Hours</span>Mon–Sat, 9am–7pm</li>
+            <li><span>Studio</span>12 Circuit Lane, Bengaluru</li>
+          </ul>
+        </header>
+        <form class="form" id="contactForm" novalidate>
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn btn--accent" type="submit">Send message</button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="logo logo--light">Gear<em>loft</em></a>
+      <p>© <span id="year"></span> Gearloft. A fictional store built for the Nexora Elevate assessment.</p>
+      <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#why">Why us</a><a href="#contact">Contact</a></nav>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
