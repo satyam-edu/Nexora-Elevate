@@ -6,6 +6,7 @@
   <title>Gearloft — Electronics & Gaming</title>
   <meta name="description" content="Gearloft: curated electronics and gaming gear. Consoles, audio, peripherals and smart tech.">
   <meta name="theme-color" content="#16403D">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316403D'/><text x='16' y='23' font-family='Georgia,serif' font-size='22' font-style='italic' text-anchor='middle' fill='%23ECE7DD'>G</text><circle cx='25' cy='23' r='3' fill='%23FF6A14'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -79,11 +80,11 @@
           <h2 class="h2">Built for play,<br><em>made to last.</em></h2>
         </header>
         <div class="filters" id="filters" role="group" aria-label="Filter products">
-          <button class="filter is-active" data-cat="all">All</button>
-          <button class="filter" data-cat="gaming">Gaming</button>
-          <button class="filter" data-cat="audio">Audio</button>
-          <button class="filter" data-cat="peripherals">Peripherals</button>
-          <button class="filter" data-cat="smart">Smart tech</button>
+          <button class="filter is-active" data-cat="all" aria-pressed="true">All</button>
+          <button class="filter" data-cat="gaming" aria-pressed="false">Gaming</button>
+          <button class="filter" data-cat="audio" aria-pressed="false">Audio</button>
+          <button class="filter" data-cat="peripherals" aria-pressed="false">Peripherals</button>
+          <button class="filter" data-cat="smart" aria-pressed="false">Smart tech</button>
         </div>
         <div class="grid" id="productGrid" aria-live="polite">
           <p class="grid__status">Loading products…</p>
@@ -139,6 +140,27 @@
     </div>
   </footer>
 
+  <dialog class="quick" id="quickView" aria-labelledby="quickTitle">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="quick__body" id="quickBody"></div>
+  </dialog>
+
+  <dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
+    <div class="drawer__head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="close" data-close aria-label="Close cart">×</button>
+    </div>
+    <ul class="drawer__items" id="cartItems"></ul>
+    <div class="drawer__foot">
+      <p class="drawer__total"><span>Subtotal</span><span id="cartTotal">$0</span></p>
+      <button class="btn btn--accent" id="cartEnquire">Enquire about this order</button>
+      <p class="drawer__note">Demo store — no payments are taken.</p>
+    </div>
+  </dialog>
+
+  <script src="js/art.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

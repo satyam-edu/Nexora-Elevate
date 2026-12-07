@@ -15,6 +15,11 @@ npm start              # http://localhost:3000
 MySQL must be running (`brew services start mysql` on macOS). If it isn't reachable,
 the API falls back to in-memory sample data so the site still works.
 
+## Test
+```bash
+npm test               # cart logic
+```
+
 ## API
 | Method | Route | Notes |
 |---|---|---|
