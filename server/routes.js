@@ -12,7 +12,8 @@ router.get('/products', async (req, res) => {
 
 router.post('/contact', async (req, res) => {
   const clean = (v) => (typeof v === 'string' ? v.trim() : '');
-  const name = clean(req.body.name), email = clean(req.body.email), message = clean(req.body.message);
+  const body = req.body || {}; // undefined when the request isn't JSON
+  const name = clean(body.name), email = clean(body.email), message = clean(body.message);
 
   if (name.length < 2 || name.length > 100) return res.status(400).json({ error: 'Please enter your name.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 150) return res.status(400).json({ error: 'Please enter a valid email.' });

@@ -53,17 +53,6 @@
 
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return; // pointer-only effects below
 
-  /* ---------- cursor follower ---------- */
-  const cursor = document.querySelector('.cursor');
-  const x = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-  const y = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-  addEventListener('pointermove', (e) => {
-    cursor.classList.add('is-on');
-    cursor.classList.toggle('is-hover', !!e.target.closest('a, button, input, textarea'));
-    x(e.clientX); y(e.clientY);
-  });
-  root.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
-
   /* ---------- magnetic buttons ---------- */
   document.querySelectorAll('.hero .btn, .cart-btn, .form .btn').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {

@@ -15,7 +15,6 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -124,9 +123,21 @@
           </ul>
         </header>
         <form class="form" id="contactForm" novalidate>
-          <label>Name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" type="text" name="name" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" name="email" autocomplete="email" maxlength="150" required aria-describedby="e-email">
+            <p class="err" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" maxlength="2000" required aria-describedby="e-message"></textarea>
+            <p class="err" id="e-message"></p>
+          </div>
           <button class="btn btn--accent" type="submit">Send message</button>
           <p class="form__status" id="formStatus" role="status"></p>
         </form>
@@ -166,6 +177,7 @@
   <script src="js/art.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/shop.js"></script>
+  <script src="js/contact.js"></script>
   <script src="js/app.js"></script>
   <script src="js/effects.js"></script>
 </body>
